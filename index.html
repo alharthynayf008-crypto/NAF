@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة الصف الثالث المتوسط — المنهج السعودي</title>
+  <style>
+    :root {
+      --green-dark: #0f5132;
+      --green-main: #157347;
+      --green-light: #e8f5ee;
+      --gold: #d4af37;
+      --bg-page: #f3f7f5;
+      --card-bg: #ffffff;
+      --text-main: #16221b;
+      --text-muted: #55665d;
+      --border: #d8e4dd;
+      --danger: #b42318;
+      --danger-bg: #fef3f2;
+      --success: #067647;
+      --success-bg: #ecfdf3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    .top-bar {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-main));
+      color: #fff;
+      padding: 18px 20px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .top-bar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .badge-sa {
+      background: #fff;
+      color: var(--green-dark);
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand-title p {
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .student-pill {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-light {
+      background: #fff;
+      color: var(--green-dark);
+    }
+
+    .btn-primary {
+      background: var(--green-main);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-main);
+      border: 1.5px solid var(--border);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+      margin: 22px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(15, 81, 50, 0.06);
+      margin-bottom: 18px;
+    }
+
+    .hero-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-head h2 {
+      font-size: 1.5rem;
+      color: var(--green-dark);
+      margin-bottom: 6px;
+    }
+
+    .hero-head p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .name-box {
+      background: var(--green-light);
+      border: 1.5px solid #bfe0cd;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .name-box label {
+      display: block;
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 8px;
+      font-size: 0.98rem;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1.5px solid #9ec9b0;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .name-input:focus {
+      outline: none;
+      border-color: var(--green-main);
+      box-shadow: 0 0 0 3px rgba(21, 115, 71, 0.15);
+    }
+
+    .error-msg {
+      color: var(--danger);
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    .section-label {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--green-dark);
+      margin-bottom: 10px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .option-card {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .option-card.active {
+      border-color: var(--green-main);
+      background: var(--green-light);
+    }
+
+    .option-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+      color: var(--green-dark);
+    }
+
+    .option-card span {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .start-wrap {
+      text-align: center;
+    }
+
+    .start-btn {
+      width: 100%;
+      max-width: 360px;
+      padding: 14px 22px;
+      font-size: 1.05rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .timer-badge {
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid #b8dac6;
+    }
+
+    .timer-badge.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: #fecdca;
+    }
+
+    .question-banner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 16px;
+      align-items: center;
+      background: linear-gradient(135deg, #f6fbf8, #e8f5ee);
+      border: 1.5px solid #c5e3d2;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--green-dark);
+    }
+
+    .question-visual {
+      background: #fff;
+      border: 1.5px solid #d2e8dc;
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 150px;
+      box-shadow: 0 4px 14px rgba(15, 81, 50, 0.06);
+    }
+
+    .question-visual svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .choices-list {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: right;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+
+    .choice-btn:hover:not(:disabled) {
+      border-color: var(--green-main);
+      background: var(--green-light);
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    .feedback-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.ok {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .feedback-box.bad {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .quiz-footer-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .result-box {
+      text-align: center;
+    }
+
+    .score-num {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--green-main);
+      margin: 10px 0;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      margin-top: auto;
+    }
+
+    .footer-sa {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 800;
+      color: var(--green-dark);
+      background: var(--green-light);
+      padding: 2px 10px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 700px) {
+      .grid-3, .grid-2, .question-banner {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        padding: 18px;
+      }
+      .question-text {
+        font-size: 1.06rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+    <div class="top-bar-inner">
+      <div class="brand-group">
+        <div class="badge-sa">SA</div>
+        <div class="brand-title">
+          <h1 id="uiTitle">🎓 مسابقة الصف الثالث المتوسط</h1>
+          <p id="uiSubtitle">🇸🇦 المنهج الدراسي السعودي • تحدي المعرفة والتفوق</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <span class="student-pill" id="headerPlayerBadge">👤 المشارك: لم يُدخل بعد</span>
+        <button type="button" class="btn btn-light" id="langToggleBtn">🌐 English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- شاشة البداية وإدخال اسم الطالب -->
+    <section class="card" id="setupScreen">
+      <div class="hero-head">
+        <h2 id="uiWelcome">🏆 أهلاً بك يا بطل! مستعد للتحدي؟</h2>
+        <p id="uiWelcomeSub">اكتب اسمك ثم حدد مستوى الصعوبة والمادة الدراسية لبدء الاختبار التفاعلي</p>
+      </div>
+
+      <div class="name-box">
+        <label for="playerNameInput" id="uiNameLabel">✍️ اسم الطالب المشارك</label>
+        <input
+          type="text"
+          id="playerNameInput"
+          class="name-input"
+          maxlength="50"
+          autocomplete="name"
+        />
+        <div class="error-msg" id="nameError"></div>
+      </div>
+
+      <div class="section-label" id="uiDiffLabel">⚡ اختر مستوى الصعوبة:</div>
+      <div class="grid-3" id="difficultyGrid">
+        <button type="button" class="option-card active" data-diff="easy">
+          <strong>🟢 سهل</strong>
+          <span>⏱️ 35 ثانية لكل سؤال • أسئلة مباشرة</span>
+        </button>
+        <button type="button" class="option-card" data-diff="medium">
+          <strong>🟡 متوسط</strong>
+          <span>⏱️ 25 ثانية لكل سؤال • أسئلة متنوعة</span>
+        </button>
+        <button type="button" class="option-card" data-diff="hard">
+          <strong>🔴 صعب</strong>
+          <span>⏱️ 15 ثانية لكل سؤال • تحدي الأبطال</span>
+        </button>
+      </div>
+
+      <div class="section-label" id="uiSubLabel">📚 اختر المادة الدراسية:</div>
+      <div class="grid-2" id="subjectGrid">
+        <button type="button" class="option-card active" data-sub="all">
+          <strong>🏅 تحدي شامل (جميع المواد)</strong>
+          <span>أسئلة متنوعة من المنهج</span>
+        </button>
+        <button type="button" class="option-card" data-sub="science">
+          <strong>🔬 العلوم</strong>
+          <span>الذرة، الجدول الدوري، الحركة والقوى</span>
+        </button>
+        <button type="button" class="option-card" data-sub="math">
+          <strong>📐 الرياضيات</strong>
+          <span>المعادلات، الدوال، والهندسة</span>
+        </button>
+        <button type="button" class="option-card" data-sub="social">
+          <strong>🗺️ الدراسات الاجتماعية والوطنية</strong>
+          <span>الجغرافيا، التاريخ، والوطن</span>
+        </button>
+      </div>
+
+      <div class="start-wrap">
+        <button type="button" class="btn btn-primary start-btn" id="startQuizBtn">🚀 ابدأ المسابقة الآن</button>
+      </div>
+    </section>
+
+    <!-- شاشة الأسئلة -->
+    <section class="card hidden" id="quizScreen">
+      <div class="quiz-meta">
+        <span id="playerInfoText">👤 الطالب: —</span>
+        <span id="progressText">📝 السؤال 1 من 5</span>
+        <span id="scoreText">⭐ النقاط: 0</span>
+        <span class="timer-badge" id="timerBadge">⏳ الوقت: 35 ث</span>
+      </div>
+
+      <div class="question-banner">
+        <div class="question-text" id="questionText"></div>
+        <div class="question-visual" id="questionVisual"></div>
+      </div>
+
+      <div class="choices-list" id="choicesList"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+
+      <div class="quiz-footer-actions">
+        <button type="button" class="btn btn-outline" id="changePlayerBtn">🔄 تغيير الاسم / الإعدادات</button>
+        <button type="button" class="btn btn-primary" id="nextBtn" disabled>➡️ السؤال التالي</button>
+      </div>
+    </section>
+
+    <!-- شاشة النتيجة -->
+    <section class="card hidden" id="resultScreen">
+      <div class="result-box">
+        <h2 id="resultTitle">🎉 انتهى التحدي!</h2>
+        <p id="resultStudentLine"></p>
+        <div class="score-num" id="finalScoreText">0 / 0</div>
+        <p id="resultMessage"></p>
+        <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary" id="playAgainBtn">🔁 إعادة المحاولة</button>
+          <button type="button" class="btn btn-outline" id="backSetupBtn">⚙️ اختيار طالب أو مادة أخرى</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>إعداد وتصميم المسابقة: الطالب : نايف صايل الحارثي • الصف الثالث المتوسط</div>
+    <div class="footer-sa">SA</div>
+  </footer>
+
+  <script>
+    const VISUALS = {
+      atom: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="نموذج الذرة">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <ellipse cx="110" cy="70" rx="68" ry="26" fill="none" stroke="#157347" stroke-width="2.5" transform="rotate(-24 110 70)"/>
+          <ellipse cx="110" cy="70" rx="68" ry="26" fill="none" stroke="#0f5132" stroke-width="2.5" transform="rotate(24 110 70)"/>
+          <circle cx="110" cy="70" r="14" fill="#d4af37"/>
+          <text x="110" y="75" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f5132">نواة</text>
+          <circle cx="52" cy="48" r="8" fill="#157347"/>
+          <text x="52" y="51" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">-</text>
+          <circle cx="168" cy="92" r="8" fill="#157347"/>
+          <text x="168" y="95" text-anchor="middle" font-size="10" font-weight="bold" fill="#fff">-</text>
+        </svg>
+      `,
+      table: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="الجدول الدوري">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <rect x="28" y="26" width="32" height="32" rx="6" fill="#157347"/>
+          <rect x="68" y="26" width="32" height="32" rx="6" fill="#198754"/>
+          <rect x="108" y="26" width="32" height="32" rx="6" fill="#209c62"/>
+          <rect x="148" y="26" width="32" height="32" rx="6" fill="#d4af37"/>
+          <rect x="28" y="66" width="32" height="32" rx="6" fill="#e8f5ee" stroke="#157347" stroke-width="2"/>
+          <rect x="68" y="66" width="32" height="32" rx="6" fill="#e8f5ee" stroke="#157347" stroke-width="2"/>
+          <rect x="108" y="66" width="32" height="32" rx="6" fill="#e8f5ee" stroke="#157347" stroke-width="2"/>
+          <rect x="148" y="66" width="32" height="32" rx="6" fill="#fff8e1" stroke="#d4af37" stroke-width="2"/>
+          <text x="110" y="118" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f5132">صفوف أفقية = دورات</text>
+        </svg>
+      `,
+      equation: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="معادلة رياضية">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <rect x="24" y="34" width="172" height="72" rx="12" fill="#fff" stroke="#157347" stroke-width="2"/>
+          <text x="110" y="66" text-anchor="middle" font-size="18" font-weight="bold" fill="#0f5132">س + 7 = 15</text>
+          <text x="110" y="90" text-anchor="middle" font-size="12" font-weight="bold" fill="#157347">أوجد قيمة المجهول س</text>
+        </svg>
+      `,
+      functionBox: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="دالة رياضية">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <rect x="24" y="34" width="172" height="72" rx="12" fill="#fff" stroke="#d4af37" stroke-width="2"/>
+          <text x="110" y="65" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f5132">د(س) = 2س + 3</text>
+          <text x="110" y="89" text-anchor="middle" font-size="13" font-weight="bold" fill="#157347">عوّض عن س = 4</text>
+        </svg>
+      `,
+      desert: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="كثبان رملية">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#fffdf5" stroke="#e5cf88" stroke-width="2"/>
+          <circle cx="172" cy="36" r="14" fill="#f4c430"/>
+          <path d="M12 105 Q65 62 125 98 T208 82 L208 128 L12 128 Z" fill="#e6be6a"/>
+          <path d="M12 115 Q82 82 145 112 T208 102 L208 128 L12 128 Z" fill="#d4a64a"/>
+          <text x="85" y="42" text-anchor="middle" font-size="12" font-weight="bold" fill="#0f5132">جغرافيا المملكة</text>
+        </svg>
+      `,
+      mapSa: `
+        <svg viewBox="0 0 220 140" xmlns="http://www.w3.org/2000/svg" aria-label="موقع المملكة">
+          <rect x="6" y="6" width="208" height="128" rx="14" fill="#f0faf4" stroke="#b9dfc9" stroke-width="2"/>
+          <polygon points="56,36 154,32 174,78 134,112 72,94" fill="#157347" stroke="#0f5132" stroke-width="2.5"/>
+          <circle cx="118" cy="72" r="6" fill="#d4af37"/>
+          <text x="118" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">SA</text>
+          <text x="110" y="127" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f5132">الموقع الجغرافي للقارة</text>
+        </svg>
+      `
+    };
+
+    const QUESTIONS = [
+      {
+        subject: "science",
+        visual: "atom",
+        q: "الجسيمات التي تحمل شحنة سالبة وتدور حول نواة الذرة هي:",
+        choices: ["البروتونات", "الإلكترونات", "النيوترونات", "الأيونات"],
+        answer: 1,
+        note: "الإلكترونات سالبة الشحنة وتدور في مجالات حول النواة."
+      },
+      {
+        subject: "science",
+        visual: "table",
+        q: "في الجدول الدوري الحديث، تُرتّب العناصر أفقياً في صفوف تُسمى:",
+        choices: ["مجموعات", "دورات", "عائلات", "نظائر"],
+        answer: 1,
+        note: "الصفوف الأفقية في الجدول الدوري تُسمى دورات، والأعمدة تُسمى مجموعات."
+      },
+      {
+        subject: "math",
+        visual: "equation",
+        q: "ما حل المعادلة الخطية: س + 7 = 15 ؟",
+        choices: ["س = 6", "س = 8", "س = 10", "س = 22"],
+        answer: 1,
+        note: "بطرح 7 من الطرفين نجد أن س = 8."
+      },
+      {
+        subject: "math",
+        visual: "functionBox",
+        q: "إذا كانت د(س) = 2س + 3، فما قيمة د(4) ؟",
+        choices: ["9", "10", "11", "14"],
+        answer: 2,
+        note: "د(4) = 2(4) + 3 = 8 + 3 = 11."
+      },
+      {
+        subject: "social",
+        visual: "desert",
+        q: "أكبر صحراء رملية متصلة في المملكة العربية السعودية وشبه الجزيرة العربية هي:",
+        choices: ["صحراء النفود الكبير", "صحراء الدهناء", "الربع الخالي", "صحراء الصمان"],
+        answer: 2,
+        note: "صحراء الربع الخالي هي أكبر صحراء رملية متصلة في المنطقة."
+      },
+      {
+        subject: "social",
+        visual: "mapSa",
+        q: "تقع المملكة العربية السعودية في أقصى الجنوب الغربي من قارة:",
+        choices: ["أفريقيا", "آسيا", "أوروبا", "أستراليا"],
+        answer: 1,
+        note: "تقع المملكة في جنوب غرب قارة آسيا وتربط بين القارات."
+      }
+    ];
+
+    const TIME_BY_DIFF = { easy: 35, medium: 25, hard: 15 };
+
+    let state = {
+      lang: "ar",
+      playerName: "",
+      difficulty: "easy",
+      subject: "all",
+      questions: [],
+      index: 0,
+      score: 0,
+      answered: false,
+      timeLeft: 35,
+      timerId: null
+    };
+
+    const el = (id) => document.getElementById(id);
+
+    function syncPlayerBadge() {
+      const val = el("playerNameInput").value.trim();
+      if (state.playerName) {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? `👤 المشارك: ${state.playerName}` : `👤 Player: ${state.playerName}`;
+      } else if (val) {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? `👤 المشارك: ${val}` : `👤 Player: ${val}`;
+      } else {
+        el("headerPlayerBadge").textContent =
+          state.lang === "ar" ? "👤 المشارك: لم يُدخل بعد" : "👤 Player: Not entered yet";
+      }
+    }
+
+    el("playerNameInput").addEventListener("input", () => {
+      el("nameError").textContent = "";
+      state.playerName = el("playerNameInput").value.trim();
+      syncPlayerBadge();
+    });
+
+    document.querySelectorAll("#difficultyGrid .option-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#difficultyGrid .option-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.difficulty = btn.dataset.diff;
+      });
+    });
+
+    document.querySelectorAll("#subjectGrid .option-card").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#subjectGrid .option-card").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.subject = btn.dataset.sub;
+      });
+    });
+
+    function startQuiz() {
+      const enteredName = el("playerNameInput").value.trim();
+      if (!enteredName) {
+        el("nameError").textContent =
+          state.lang === "ar"
+            ? "⚠️ فضلاً اكتب اسم الطالب أولاً لبدء المسابقة."
+            : "⚠️ Please enter the student name first to start.";
+        el("playerNameInput").focus();
+        return;
+      }
+
+      state.playerName = enteredName;
+      syncPlayerBadge();
+
+      const pool =
+        state.subject === "all"
+          ? [...QUESTIONS]
+          : QUESTIONS.filter((q) => q.subject === state.subject);
+
+      state.questions = pool.sort(() => Math.random() - 0.5).slice(0, 5);
+      state.index = 0;
+      state.score = 0;
+
+      el("setupScreen").classList.add("hidden");
+      el("resultScreen").classList.add("hidden");
+      el("quizScreen").classList.remove("hidden");
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      clearInterval(state.timerId);
+      state.answered = false;
+      el("nextBtn").disabled = true;
+      el("feedbackBox").className = "feedback-box";
+      el("feedbackBox").textContent = "";
+
+      const qObj = state.questions[state.index];
+      const total = state.questions.length;
+
+      el("playerInfoText").textContent =
+        state.lang === "ar" ? `👤 الطالب: ${state.playerName}` : `👤 Student: ${state.playerName}`;
+      el("progressText").textContent =
+        state.lang === "ar"
+          ? `📝 السؤال ${state.index + 1} من ${total}`
+          : `📝 Question ${state.index + 1} of ${total}`;
+      el("scoreText").textContent =
+        state.lang === "ar" ? `⭐ النقاط: ${state.score}` : `⭐ Score: ${state.score}`;
+      el("questionText").textContent = qObj.q;
+      el("questionVisual").innerHTML = VISUALS[qObj.visual] || VISUALS.atom;
+
+      const choicesWrap = el("choicesList");
+      choicesWrap.innerHTML = "";
+
+      qObj.choices.forEach((choiceText, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "choice-btn";
+        b.textContent = choiceText;
+        b.addEventListener("click", () => selectAnswer(idx, b));
+        choicesWrap.appendChild(b);
+      });
+
+      state.timeLeft = TIME_BY_DIFF[state.difficulty];
+      updateTimerUI();
+
+      state.timerId = setInterval(() => {
+        state.timeLeft--;
+        updateTimerUI();
+        if (state.timeLeft <= 0) {
+          clearInterval(state.timerId);
+          timeOutAnswer();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const badge = el("timerBadge");
+      badge.textContent =
+        state.lang === "ar" ? `⏳ الوقت: ${state.timeLeft} ث` : `⏳ Time: ${state.timeLeft}s`;
+      badge.classList.toggle("danger", state.timeLeft <= 5);
+    }
+
+    function selectAnswer(chosenIdx, clickedBtn) {
+      if (state.answered) return;
+      state.answered = true;
+      clearInterval(state.timerId);
+
+      const qObj = state.questions[state.index];
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+
+      const fb = el("feedbackBox");
+      if (chosenIdx === qObj.answer) {
+        state.score++;
+        clickedBtn.classList.add("correct");
+        fb.className = "feedback-box show ok";
+        fb.textContent =
+          state.lang === "ar"
+            ? `✅ إجابة صحيحة! ${qObj.note}`
+            : `✅ Correct answer! ${qObj.note}`;
+      } else {
+        clickedBtn.classList.add("wrong");
+        allBtns[qObj.answer].classList.add("correct");
+        fb.className = "feedback-box show bad";
+        fb.textContent =
+          state.lang === "ar"
+            ? `❌ إجابة غير صحيحة. ${qObj.note}`
+            : `❌ Incorrect answer. ${qObj.note}`;
+      }
+
+      el("scoreText").textContent =
+        state.lang === "ar" ? `⭐ النقاط: ${state.score}` : `⭐ Score: ${state.score}`;
+      el("nextBtn").disabled = false;
+      el("nextBtn").textContent =
+        state.index === state.questions.length - 1
+          ? state.lang === "ar"
+            ? "🏁 عرض النتيجة"
+            : "🏁 Show Result"
+          : state.lang === "ar"
+          ? "➡️ السؤال التالي"
+          : "➡️ Next Question";
+    }
+
+    function timeOutAnswer() {
+      if (state.answered) return;
+      state.answered = true;
+      const qObj = state.questions[state.index];
+      const allBtns = document.querySelectorAll(".choice-btn");
+      allBtns.forEach((b) => (b.disabled = true));
+      allBtns[qObj.answer].classList.add("correct");
+
+      const fb = el("feedbackBox");
+      fb.className = "feedback-box show bad";
+      fb.textContent =
+        state.lang === "ar"
+          ? `⏰ انتهى الوقت! ${qObj.note}`
+          : `⏰ Time is up! ${qObj.note}`;
+
+      el("nextBtn").disabled = false;
+    }
+
+    el("nextBtn").addEventListener("click", () => {
+      if (state.index < state.questions.length - 1) {
+        state.index++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    });
+
+    function showResult() {
+      clearInterval(state.timerId);
+      el("quizScreen").classList.add("hidden");
+      el("resultScreen").classList.remove("hidden");
+
+      const total = state.questions.length;
+      el("resultStudentLine").textContent =
+        state.lang === "ar"
+          ? `🏅 أداء الطالب: ${state.playerName}`
+          : `🏅 Student performance: ${state.playerName}`;
+      el("finalScoreText").textContent = `${state.score} / ${total}`;
+
+      const ratio = total > 0 ? state.score / total : 0;
+      el("resultMessage").textContent =
+        ratio >= 0.8
+          ? state.lang === "ar"
+            ? `🌟 ممتاز يا ${state.playerName}! مستوى رائع جداً.`
+            : `🌟 Great job, ${state.playerName}! Excellent score.`
+          : ratio >= 0.5
+          ? state.lang === "ar"
+            ? `👏 أحسنت يا ${state.playerName}! يمكنك تحقيق نتيجة أعلى في المحاولة القادمة.`
+            : `👏 Good effort, ${state.playerName}! Try again for an even higher score.`
+          : state.lang === "ar"
+          ? `💪 بداية جيدة يا ${state.playerName}، راجع الدرس وحاول مرة أخرى.`
+          : `💪 Nice start, ${state.playerName}! Review and try again.`;
+    }
+
+    el("playAgainBtn").addEventListener("click", startQuiz);
+
+    function goToSetup() {
+      clearInterval(state.timerId);
+      el("quizScreen").classList.add("hidden");
+      el("resultScreen").classList.add("hidden");
+      el("setupScreen").classList.remove("hidden");
+      syncPlayerBadge();
+    }
+
+    el("changePlayerBtn").addEventListener("click", goToSetup);
+    el("backSetupBtn").addEventListener("click", goToSetup);
+
+    el("langToggleBtn").addEventListener("click", () => {
+      state.lang = state.lang === "ar" ? "en" : "ar";
+      const isEn = state.lang === "en";
+      document.documentElement.lang = isEn ? "en" : "ar";
+      document.documentElement.dir = isEn ? "ltr" : "rtl";
+
+      el("langToggleBtn").textContent = isEn ? "🌐 العربية" : "🌐 English";
+      el("uiTitle").textContent = isEn
+        ? "🎓 Grade 9 Quiz — Saudi Curriculum"
+        : "🎓 مسابقة الصف الثالث المتوسط";
+      el("uiSubtitle").textContent = isEn
+        ? "🇸🇦 Saudi Curriculum • Knowledge & Excellence Challenge"
+        : "🇸🇦 المنهج الدراسي السعودي • تحدي المعرفة والتفوق";
+      el("uiWelcome").textContent = isEn
+        ? "🏆 Welcome Champion! Ready for the Challenge?"
+        : "🏆 أهلاً بك يا بطل! مستعد للتحدي؟";
+      el("uiWelcomeSub").textContent = isEn
+        ? "Enter your name, then select difficulty and subject to start"
+        : "اكتب اسمك ثم حدد مستوى الصعوبة والمادة الدراسية لبدء الاختبار التفاعلي";
+      el("uiNameLabel").textContent = isEn ? "✍️ Participating Student Name" : "✍️ اسم الطالب المشارك";
+      el("uiDiffLabel").textContent = isEn ? "⚡ Choose Difficulty:" : "⚡ اختر مستوى الصعوبة:";
+      el("uiSubLabel").textContent = isEn ? "📚 Choose Subject:" : "📚 اختر المادة الدراسية:";
+      el("startQuizBtn").textContent = isEn ? "🚀 Start Quiz Now" : "🚀 ابدأ المسابقة الآن";
+
+      syncPlayerBadge();
+      if (!el("quizScreen").classList.contains("hidden")) {
+        renderQuestion();
+      }
+    });
+  </script>
+</body>
+</html>
